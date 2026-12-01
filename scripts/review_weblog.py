@@ -46,7 +46,11 @@ def should_block(addr: str, hits: list[tuple]) -> bool:
             bad_requests += 5
             continue
         # but now is this request worth logging
-        if "scnr_engine" in uri or uri.startswith("/.") or hit[5] == 405:
+        if (
+            "scnr_engine" in uri
+            or uri.startswith(("/.", "/wp"))
+            or hit[5] == 405
+        ):
             continue
         # Require some referer to again cut down on emailed noise
         if referer:

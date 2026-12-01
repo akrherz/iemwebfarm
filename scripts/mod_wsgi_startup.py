@@ -2,24 +2,22 @@
 
 Runs at mod_wsgi worker startup so to have expensive libraries to load loaded
 and needed configurations set.
-"""
 
-import os
-import socket
-import sys
-import traceback
-import warnings
-
-import urllib3.util.connection as urllib3_cn
-
-
+This was useful code when IPv6 was busted in the webfarm
+```
 # Force IPv4 for requests until brokenness goes away
 def allowed_gai_family():
     return socket.AF_INET
 
 
 urllib3_cn.allowed_gai_family = allowed_gai_family
+```
+"""
 
+import os
+import sys
+import traceback
+import warnings
 
 # These need set before importing matplotlib
 envpath = "/opt/miniconda3/envs/prod"
