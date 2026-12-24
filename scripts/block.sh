@@ -13,7 +13,8 @@ fi
 
 for mach in anticyclone iemvs35-dc iemvs36-dc iemvs37-dc iemvs38-dc \
         iemvs39-dc iemvs40-dc iemvs41-dc iemvs42-dc iemvs43-dc iemvs44-dc; do
-    ssh -o BatchMode=yes -o ConnectTimeout=5 \
+    ssh -o BatchMode=yes -o ConnectTimeout=5 -o GSSAPIAuthentication=no \
+    -o PreferredAuthentications=publickey \
     mesonet@${mach} /opt/miniconda3/envs/prod/bin/python \
     /opt/iemwebfarm/scripts/app_firewall.py "$1" "$2"
 done
